@@ -1,0 +1,478 @@
+/* =====================================================
+   STYLE DU SITE (style.css)
+   Ce fichier décide de l'apparence : couleurs, tailles,
+   espaces. Chaque bloc est expliqué en français simple.
+   ===================================================== */
+
+
+/* ---------- 1. LES COULEURS ----------
+   Pour changer une couleur du site, modifie le code
+   (#xxxxxx) ici. Il sera changé partout automatiquement. */
+:root {
+  --fond: #f5f6f3;          /* fond de la page */
+  --carte: #ffffff;         /* fond des cadres blancs */
+  --texte: #14212b;         /* couleur du texte */
+  --texte-clair: #55636e;   /* texte gris, moins important */
+  --trait: #d9dfe0;         /* couleur des petits traits et bordures */
+  --sur-couleur: #ffffff;   /* texte écrit sur une couleur (ex. bouton) */
+
+  /* Couleurs de la bande du haut (drapeau du Gabon) */
+  --vert: #1b7a4b;
+  --jaune: #f0c02e;
+  --bleu: #2459a6;
+
+  /* Une couleur par onglet (dans l'ordre des onglets) */
+  --c1: #2459a6;
+  --c2: #1b7a4b;
+  --c3: #b8590d;
+  --c4: #b3372c;
+  --c5: #0b7a7d;
+  --c6: #6b45a8;
+  --c7: #8a6d00;
+}
+
+
+/* ---------- 2. RÉGLAGES DE BASE ---------- */
+* {
+  box-sizing: border-box;   /* les bordures ne rendent pas les cadres plus grands */
+}
+
+body {
+  margin: 0;                /* pas d'espace autour de la page */
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Source Sans 3", Arial, sans-serif;   /* police du texte */
+  font-size: 17px;
+  line-height: 1.55;        /* espace entre les lignes */
+}
+
+/* Les titres */
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 4px solid var(--c, var(--vert));   /* trait coloré sous le titre */
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+
+/* Les paragraphes */
+p {
+  max-width: 68ch;          /* lignes pas trop longues = lecture facile */
+  margin: 0 0 12px;
+}
+
+
+/* ---------- 3. LE HAUT DE LA PAGE ---------- */
+
+/* Bande de 3 couleurs tout en haut : vert, jaune, bleu */
+.stripe {
+  height: 6px;
+  background: linear-gradient(90deg, var(--vert) 33%, var(--jaune) 33% 66%, var(--bleu) 66%);
+}
+
+/* Zone avec le logo et le nom du département */
+header {
+  max-width: 960px;
+  margin: 0 auto;           /* centre la zone sur la page */
+  padding: 18px 16px 12px;
+  display: flex;            /* met le logo et le texte côte à côte */
+  gap: 14px;                /* espace entre le logo et le texte */
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+header p {
+  margin: 2px 0 0;
+  color: var(--texte-clair);
+  font-size: 0.95rem;
+}
+
+/* Logo en image */
+.logo-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;      /* l'image garde ses proportions */
+}
+
+/* Cadre de secours si l'image du logo est absente */
+.logo {
+  width: 56px;
+  height: 56px;
+  border: 2px dashed var(--trait);
+  border-radius: 10px;      /* coins arrondis */
+  display: grid;
+  place-items: center;      /* texte au centre du cadre */
+  font-weight: 800;
+  color: var(--texte-clair);
+}
+
+
+/* ---------- 4. LE MENU (les onglets) ---------- */
+
+nav {
+  position: sticky;         /* le menu reste visible quand on descend */
+  top: 0;
+  z-index: 5;               /* le menu passe au-dessus du reste */
+  background: var(--fond);
+  border-bottom: 1px solid var(--trait);
+}
+
+nav ul {
+  list-style: none;         /* enlève les points de la liste */
+  margin: 0 auto;
+  padding: 8px 16px;
+  max-width: 960px;
+  display: flex;            /* les onglets sont alignés côte à côte */
+  gap: 8px;
+  overflow-x: auto;         /* on peut faire glisser le menu avec le doigt */
+}
+
+/* Un onglet (bouton) */
+nav button {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;      /* le texte reste sur une seule ligne */
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--trait);
+  background: var(--carte);
+  color: var(--texte);
+  cursor: pointer;          /* la main apparaît au survol */
+}
+
+/* Petit rond de couleur devant chaque onglet */
+nav button::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;       /* 50% = rond parfait */
+  background: var(--c);
+  margin-right: 8px;
+}
+
+/* L'onglet sur lequel on est : il prend sa couleur */
+nav button[aria-selected="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--sur-couleur);
+}
+
+nav button[aria-selected="true"]::before {
+  background: var(--sur-couleur);
+}
+
+/* Contour visible quand on navigue au clavier */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 5. LE CONTENU PRINCIPAL ---------- */
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+section[hidden] {
+  display: none;            /* une section cachée n'est pas affichée */
+}
+
+/* Cadre blanc avec un trait de couleur en haut */
+.panel {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-top: 5px solid var(--c);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Deux colonnes sur grand écran, une seule sur téléphone */
+.cols {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ---------- 6. LES PHOTOS ----------
+   Les photos prennent toute la largeur de la page et
+   s'affichent EN ENTIER : rien n'est coupé ni zoomé. */
+.photo-box {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.photo-box img {
+  display: block;
+  width: 100%;              /* toute la largeur, d'un côté à l'autre */
+  height: auto;             /* la hauteur suit : la photo garde ses proportions */
+  border-radius: 12px;
+}
+
+/* Cadre en pointillés, visible seulement si la photo est absente */
+.photo-box span {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: 12px;
+  border: 2px dashed var(--trait);
+  border-radius: 12px;
+  color: var(--texte-clair);
+}
+
+.photo-box img + span {
+  display: none;            /* caché quand la photo existe */
+}
+
+
+/* ---------- 7. ONGLET MAQUETTES (les tableaux) ---------- */
+
+/* Boutons DUT 1, DUT 2, Ingénieur 1... */
+.seg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;          /* passe à la ligne si pas assez de place */
+  margin: 8px 0 14px;
+}
+
+.seg button {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--trait);
+  background: var(--carte);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+/* Le bouton choisi prend la couleur de l'onglet */
+.seg button[aria-pressed="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--sur-couleur);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--trait);
+}
+
+th {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+/* La dernière colonne (les heures) est alignée à droite */
+td:last-child, th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* La ligne "Total" en jaune clair */
+tr.total td {
+  font-weight: 600;
+  background: #fbf0c8;
+  color: #14212b;
+  border-bottom: 0;
+}
+
+
+/* ---------- 8. ONGLET ADMISSION (la liste des parcours) ---------- */
+
+.flow {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.flow li {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-left: 6px solid var(--c);   /* barre de couleur à gauche */
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.flow li span {
+  display: block;
+  color: var(--texte-clair);
+  font-size: 0.92rem;
+}
+
+
+/* ---------- 9. ONGLET INSERTION (barres et chiffres) ---------- */
+
+/* Une ligne : texte, barre, pourcentage */
+.bar {
+  display: grid;
+  grid-template-columns: 130px 1fr 44px;   /* largeur de chaque colonne */
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.bar i {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--c);     /* la longueur est réglée dans script.js */
+}
+
+.bar b {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Les gros chiffres */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;    /* deux cadres par ligne */
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stats div {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.stats strong {
+  display: block;
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--c);
+}
+
+
+/* ---------- 10. CARTES : MÉTIERS, ENSEIGNEMENTS, DÉPARTEMENTS ---------- */
+
+/* Les cartes se placent automatiquement selon la largeur de l'écran */
+.jobs, .deps {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* Carte métier / enseignement */
+.job {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-top: 5px solid var(--jc);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.job h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.job p {
+  margin: 0 0 10px;
+  font-size: 0.97rem;
+  color: var(--texte-clair);
+}
+
+/* Petite étiquette colorée (ex. "Niveau DUT") */
+.job span {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--jc);
+  color: var(--sur-couleur);
+}
+
+/* Carte département (sur l'onglet L'école) */
+.dep {
+  display: block;
+  text-decoration: none;    /* pas de soulignement */
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-top: 5px solid var(--jc);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.dep h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.dep p {
+  margin: 0;
+  color: var(--texte-clair);
+  font-size: 0.95rem;
+}
+
+/* Carte vide : bordure en pointillés */
+.dep.empty {
+  border-style: dashed;
+  color: var(--texte-clair);
+}
+
+
+/* ---------- 11. ONGLET PARTENAIRES ---------- */
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.logos div {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  min-height: 84px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px;
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 600;
+}

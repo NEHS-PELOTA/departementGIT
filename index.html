@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Département GIT – École Polytechnique de Masuku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <img class="logo-img" src="images/logo-git.png" alt="Logo du département GIT" onerror="this.outerHTML='<div class=logo>GIT</div>'">
+  <div>
+    <h1>Génie Informatique et Télécommunications</h1>
+    <p>École Polytechnique de Masuku · Franceville, Gabon</p>
+  </div>
+</header>
+<nav><ul role="tablist" id="tabs"></ul></nav>
+<main id="views">
+
+<section id="accueil" data-title="Accueil" hidden>
+  <h2>Accueil</h2>
+  <p>La page d’accueil sera conçue dans une prochaine étape. Utilisez les onglets ci-dessus pour parcourir le département.</p>
+  <div class="photo-box"><img src="c:\Users\PC\Desktop\departementGIT\EPM.jpeg" alt="Photo d’accueil" onerror="this.remove()"><span>ECOLE POLYTECHNIQUE DE MASUKU</span></div>
+</section>
+
+<section id="ecole" data-title="L’école" hidden>
+  <h2>L’École Polytechnique de Masuku</h2>
+  <p>L’École Polytechnique de Masuku (EPM) est un établissement d’enseignement supérieur situé à Franceville, dans le Haut-Ogooué, au Gabon. Elle regroupe plusieurs départements de formation.</p>
+  <h3>Les départements</h3>
+  <div class="deps" id="deps"></div>
+  <h3>Direction générale</h3>
+  <div class="cols">
+    <div class="photo-box" style="margin:0"><img src="c:\Users\PC\Desktop\departementGIT\MRSAFOU.jpeg" alt="Directeur général de l’EPM" onerror="this.remove()"><span>Directeur de l'Ecole Polytechnique de Masuku</span></div>
+    <div class="panel">
+      <p><strong>Pr Rodrigue SAFOU TCHIAMA</strong><br>Directeur général de l’École Polytechnique de Masuku</p>
+      <p style="margin:0">Mbaya, Franceville, Haut-Ogooué, Gabon</p>
+    </div>
+  </div>
+</section>
+
+<section id="departement" data-title="Le département" hidden>
+  <h2>Le département</h2>
+  <p>Le département Génie Informatique et Télécommunications forme des ingénieurs et des techniciens supérieurs en génie réseaux et télécommunications, selon le standard international Licence Master Doctorat (LMD).</p>
+  <p>Deux parcours existent : le parcours DUT (Bac + 2) et le parcours Ingénieur (Bac + 5). Le besoin en ingénieurs et techniciens supérieurs en réseaux et télécommunications est important, chez les entreprises fortement utilisatrices de télécoms comme chez les fournisseurs de services.</p>
+  <div class="cols">
+    <div class="panel"><h3 style="margin-top:0">Parcours DUT</h3><p style="margin:0">Cycle court de 2 ans après le Bac.</p></div>
+    <div class="panel"><h3 style="margin-top:0">Parcours Ingénieur</h3><p style="margin:0">Cycle long de 3 ans, niveau Bac + 5.</p></div>
+  </div>
+  <h3>Direction du département</h3>
+  <div class="cols">
+    <div class="photo-box" style="margin:0"><img src="c:\Users\PC\Desktop\departementGIT\MRMONBO.jpeg" alt="Chef du département GIT" onerror="this.remove()"><span>Chef du departement Genie Informatique et Telecommunication</span></div>
+    <div class="panel">
+      <p><strong>Dr Yves Constant MOMBO BOUSSOUGOU</strong><br>Maître-Assistant CAMES, chef du département</p>
+      <p style="margin:0">BP 941 USTM / EPM, Franceville, Gabon<br>Tél. : +241 74 52 44 17 / +241 66 50 04 01<br><a href="mailto:constant.mombo@univ-masuku.org">constant.mombo@univ-masuku.org</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="enseignements" data-title="Enseignements" hidden>
+  <h2>Enseignements</h2>
+  <p>Les grandes disciplines étudiées au sein du département.</p>
+  <div class="jobs" id="teach"></div>
+</section>
+
+<section id="maquettes" data-title="Maquettes" hidden>
+  <h2>Maquettes pédagogiques</h2>
+  <p>Choisissez une année pour voir les unités d’enseignement et leur volume horaire.</p>
+  <div class="seg" id="seg"></div>
+  <div id="tableWrap"></div>
+</section>
+
+<section id="admission" data-title="Admission" hidden>
+  <h2>Conditions d’accès</h2>
+  <div class="photo-box grande"><img src="c:\Users\PC\Desktop\departementGIT\admission.jpeg" alt="Schéma des parcours d’admission" onerror="this.remove()"><span>parcours d'admission</span></div>
+  <p>L’accès à l’École Polytechnique de Masuku, en cycle court DUT ou en cycle long Ingénieur, se fait par concours. Les candidats doivent détenir un baccalauréat sciences et techniques : C, D, E (SI), F et MI.</p>
+  <h3>Les parcours possibles</h3>
+  <ul class="flow">
+    <li>Concours (bacheliers C, D, E, F2)<span>mène au cycle DUT (2 ans) ou aux classes préparatoires (2 ans)</span></li>
+    <li>Classes préparatoires (2 ans)<span>mènent au cycle Ingénieur GRT</span></li>
+    <li>Cycle DUT (2 ans)<span>mène à l’emploi, ou au cycle Ingénieur par concours</span></li>
+    <li>Concours DUT, DEUG, MathSup, BTS<span>donnent accès au cycle Ingénieur GRT (3 ans)</span></li>
+    <li>Cycle Ingénieur GRT (3 ans)<span>mène à l’emploi</span></li>
+  </ul>
+</section>
+
+<section id="insertion" data-title="Insertion" hidden>
+  <h2>Insertion professionnelle</h2>
+  <div class="photo-box grande"><img src="c:\Users\PC\Desktop\departementGIT\insertion.jpeg" alt="Insertion professionnelle" onerror="this.remove()"><span>Insertion dans le monde proffessionel</span></div>
+  <p>Situation des diplômés en génie réseaux et télécommunications après leur diplôme.</p>
+  <div id="bars"></div>
+  <div class="stats">
+    <div><strong>392</strong>Nouveaux inscrits sur les 5 dernières années</div>
+    <div><strong>232</strong>Nouveaux diplômés sur les 5 dernières années</div>
+    <div><strong>2 %</strong>Taux de rétention sur les 5 dernières années</div>
+    <div><strong>99 %</strong>Taux de réussite sur les 5 dernières années</div>
+  </div>
+</section>
+
+<section id="debouches" data-title="Débouchés" hidden>
+  <h2>Les débouchés</h2>
+  <p>Les métiers que tu peux exercer après la formation, avec ce que fait chacun au quotidien.</p>
+  <div class="jobs" id="jobs"></div>
+</section>
+
+<section id="partenaires" data-title="Partenaires" hidden>
+  <h2>Les partenaires de l’EPM</h2>
+  <div class="photo-box grande"><img src="c:\Users\PC\Desktop\departementGIT\partenariat.jpeg" alt="Logos des partenaires" onerror="this.remove()"><span>les partenariat de l'EPM</span></div>
+  <div class="logos" id="logos"></div>
+</section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
